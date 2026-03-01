@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="weather-app">
+            <h1>🌤️ Weather App</h1>
+            
+            <div class="search-section">
+                <form id="weatherForm">
+                    <div class="input-group">
+                        <input 
+                            type="text" 
+                            id="cityInput" 
+                            placeholder="Enter city name..." 
+                            required
+                            autocomplete="off"
+                        >
+                        <button type="submit" class="search-btn">Search</button>
+                    </div>
+                </form>
+                <div id="errorMsg" class="error-message"></div>
+            </div>
+
+            <div id="weatherResult" class="weather-result hidden">
+                <div class="weather-header">
+                    <div class="location-info">
+                        <h2 id="locationName"></h2>
+                        <p id="locationCountry"></p>
+                    </div>
+                </div>
+
+                <div class="weather-main">
+                    <div class="weather-icon" id="weatherIcon"></div>
+                    <div class="temperature-section">
+                        <div class="temperature" id="temperature"></div>
+                        <div class="condition" id="condition"></div>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+                    <div class="detail-item">
+                        <span class="detail-label">💧 Humidity</span>
+                        <span class="detail-value" id="humidity"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">💨 Wind Speed</span>
+                        <span class="detail-value" id="windSpeed"></span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">📍 Coordinates</span>
+                        <span class="detail-value" id="coordinates"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div id="loadingMsg" class="loading hidden">
+                <p>Loading weather...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
